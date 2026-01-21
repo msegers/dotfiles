@@ -5,4 +5,4 @@ WALLPAPER_DIR="/home/skoltr/.config/wp/"
 WALLPAPER=$(find "$WALLPAPER_DIR" -type f | shuf -n 1)
 
 # Apply the selected wallpaper
-hyprctl hyprpaper reload ,"$WALLPAPER"
+hyprctl hyprpaper wallpaper ,"$WALLPAPER"
