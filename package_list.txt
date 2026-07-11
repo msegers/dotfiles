@@ -11,7 +11,6 @@ dunst
 fastfetch
 git
 git-lfs
-greetd-regreet
 htop
 hyprland
 hyprpaper
@@ -34,7 +33,10 @@ pavucontrol
 pipewire-pulse
 playerctl
 pulseaudio-alsa
+rsync
 spotify-launcher
+starship
+stow
 telegram-desktop
 ttf-noto-nerd
 unzip
@@ -44,4 +46,3 @@ waybar
 wget
 wireplumber
 wofi
-starship
