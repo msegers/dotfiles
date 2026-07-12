@@ -1,2 +1,5 @@
 [push]
 	autoSetupRemote = 1
+[user]
+	email = mathijssegers@gmail.com
+	name = msegers
