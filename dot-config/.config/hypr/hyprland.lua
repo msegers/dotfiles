@@ -35,7 +35,7 @@ local menu        = "pgrep wofi >/dev/null 2>&1 && killall wofi || wofi --show d
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("hypridle")
+    hl.exec_cmd('sh -c \'if [ -f "$HOME/.config/hypr/hypridle.local.conf" ]; then exec hypridle -c "$HOME/.config/hypr/hypridle.local.conf"; else exec hypridle; fi\'')
     -- TODO: find a way to not have to sleep
     hl.exec_cmd('sleep 1; exec "$HOME/.config/hypr/startup.sh"')
 
@@ -217,13 +217,14 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("brave"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("Super_L", hl.dsp.exec_cmd(menu), { release = true })
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+-- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- Lock the session manually (hypridle also locks before sleep)
 hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("loginctl lock-session"))
 -- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle
@@ -287,7 +288,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = { title = "^.*(Kingdom)|(Starsector).*$" },
+    match = { title = "^.*(Kingdom|Starsector|Dwarf|DOS EE|Valley|Zomboid).*$" },
     render_unfocused = true,
 })
 
@@ -328,3 +329,11 @@ hl.window_rule({
 
     no_focus = true,
 })
+
+-- Optional machine-specific settings, kept out of Git.
+local local_config = os.getenv("HOME") .. "/.config/hypr/local.lua"
+local local_file = io.open(local_config, "r")
+if local_file then
+    local_file:close()
+    dofile(local_config)
+end
