@@ -12,7 +12,9 @@ fastfetch
 git
 git-lfs
 htop
+hypridle
 hyprland
+hyprlock
 hyprpaper
 hyprshot
 kitty

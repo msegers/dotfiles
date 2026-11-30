@@ -112,3 +112,11 @@ label,
 .modules-right {
   margin-right: 8px;
 }
+
+#battery.warning {
+  color: #cca43b;
+}
+
+#battery.critical {
+  color: #e06c75;
+}
