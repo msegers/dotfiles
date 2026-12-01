@@ -1,0 +1,26 @@
+[global]
+    font = Sans 10
+    origin = top-right
+    offset = (8, 44)
+    width = 340
+    padding = 12
+    horizontal_padding = 12
+    frame_width = 0
+    corner_radius = 8
+    gap_size = 8
+    separator_height = 0
+    icon_theme = "breeze-dark, Adwaita"
+    max_icon_size = 48
+    format = "<b>%s</b>\n%b"
+
+[urgency_low]
+    background = "#00000099"
+    foreground = "#b3b3b3"
+
+[urgency_normal]
+    background = "#00000099"
+    foreground = "#dcdcdc"
+
+[urgency_critical]
+    background = "#00000099"
+    foreground = "#e06c75"

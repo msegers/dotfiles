@@ -1,0 +1,89 @@
+/* Match Waybar's translucent black panels, with muted selection highlights. */
+* {
+    font-family: sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.7);
+    border: none;
+    outline: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window {
+    background-color: rgba(0, 0, 0, 0.85);
+    border-radius: 8px;
+}
+
+#outer-box {
+    padding: 12px;
+}
+
+#input {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: black;
+    border-radius: 5px;
+    caret-color: white;
+}
+
+#scroll,
+#inner-box {
+    background-color: transparent;
+}
+
+#entry {
+    padding: 8px;
+    margin: 2px 0;
+    background-color: transparent;
+    border-radius: 5px;
+}
+
+#entry:selected,
+#entry:hover {
+    background-color: #333333;
+}
+
+/* Keep labels and expander arrows readable, including nested actions. */
+#entry *,
+#entry:selected *,
+#entry:hover * {
+    color: #b3b3b3;
+}
+
+expander title,
+expander arrow {
+    background-color: transparent;
+}
+
+expander list {
+    background-color: black;
+    background-image: none;
+    margin-top: 6px;
+    padding: 4px 4px 4px 24px;
+    border-radius: 5px;
+}
+
+expander list #entry {
+    background-color: black;
+}
+
+expander list #entry:selected,
+expander list #entry:hover {
+    background-color: #333333;
+}
+
+#text {
+    margin: 0 8px;
+    background-color: transparent;
+}
+
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+    min-width: 3px;
+}

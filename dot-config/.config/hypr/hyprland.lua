@@ -34,6 +34,9 @@ local menu        = "pgrep wofi >/dev/null 2>&1 && killall wofi || wofi --show d
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
+    -- Also informs GTK4/libadwaita and desktop portals about the dark preference.
+    hl.exec_cmd("/usr/bin/gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
+    hl.exec_cmd("/usr/bin/gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd('sh -c \'if [ -f "$HOME/.config/hypr/hypridle.local.conf" ]; then exec hypridle -c "$HOME/.config/hypr/hypridle.local.conf"; else exec hypridle; fi\'')
     -- TODO: find a way to not have to sleep
@@ -52,6 +55,11 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+
+-- Use the installed GTK platform theme for a dark palette in Qt applications.
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
+-- Ensure the GTK bridge also supplies light text for Qt item views.
+hl.env("GTK_THEME", "Adwaita:dark")
 
 -- recommended by ReGreet
 hl.env("GTK_USE_PORTAL", "0")
@@ -94,7 +102,7 @@ hl.config({
         -- https://wiki.hypr.land/configuring/core/config-options/#variable-types for info about colors
         col = {
             active_border   = "rgba(CCA43Bff)",
-            inactive_border = "rgba(035e7bff)",
+            inactive_border = "rgba(444444ff)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -111,8 +119,8 @@ hl.config({
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 0.7,
-        inactive_opacity = 0.5,
+        active_opacity   = 0.95,
+        inactive_opacity = 0.9,
 
         shadow = {
             enabled      = true,
@@ -281,6 +289,12 @@ hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"))
 
 -- Example windowrule
 -- hl.window_rule({ match = { class = "^(kitty)$", title = "^(kitty)$" }, float = true })
+
+-- Preserve the terminal's original transparency independently of other apps.
+hl.window_rule({
+    match = { class = "^(kitty)$" },
+    opacity = "0.7 override 0.5 override",
+})
 
 hl.window_rule({
     match   = { title = "^.*(- qutebrowser|Starsector|Ashes|Brave).*$" },
