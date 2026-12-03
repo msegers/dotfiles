@@ -25,6 +25,15 @@ local fileManager = "dolphin"
 -- local menu = "wofi --show drun"
 local menu        = "pgrep wofi >/dev/null 2>&1 && killall wofi || wofi --show drun"
 
+-- Layer-shell launchers can retain keyboard focus across workspace switches.
+hl.on("workspace.active", function()
+    hl.exec_cmd("pkill -x wofi")
+end)
+
+hl.on("workspace.special_active", function()
+    hl.exec_cmd("pkill -x wofi")
+end)
+
 
 -----------------
 ---- AUTOSTART ----
@@ -289,6 +298,16 @@ hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"))
 
 -- Example windowrule
 -- hl.window_rule({ match = { class = "^(kitty)$", title = "^(kitty)$" }, float = true })
+
+-- A normal window can relinquish keyboard focus when another app is clicked.
+hl.window_rule({
+    match = { class = "^(wofi)$" },
+    float = true,
+    center = true,
+    border_size = 0,
+    rounding = 8,
+    opacity = "1.0 override 1.0 override",
+})
 
 -- Preserve the terminal's original transparency independently of other apps.
 hl.window_rule({
