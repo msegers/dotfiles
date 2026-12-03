@@ -1,0 +1,17 @@
+@import url("../theme/colors.css");
+
+/* Palette overrides only: leave launcher/bar widget styling to their own CSS. */
+@define-color theme_bg_color @app_bg;
+@define-color theme_fg_color @app_fg;
+@define-color theme_base_color @app_view_bg;
+@define-color theme_text_color @app_fg;
+@define-color theme_selected_bg_color @app_accent;
+@define-color theme_selected_fg_color @app_accent_fg;
+@define-color theme_unfocused_bg_color @app_bg;
+@define-color theme_unfocused_fg_color @app_fg;
+@define-color theme_unfocused_base_color @app_view_bg;
+@define-color theme_unfocused_text_color @app_fg;
+@define-color theme_unfocused_selected_bg_color @app_accent;
+@define-color theme_unfocused_selected_fg_color @app_accent_fg;
+@define-color insensitive_bg_color @app_bg;
+@define-color insensitive_fg_color @app_muted_fg;

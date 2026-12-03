@@ -1,0 +1,84 @@
+@import url("../theme/colors.css");
+
+/* GTK colors, also used by older libadwaita releases. */
+@define-color window_bg_color @app_bg;
+@define-color window_fg_color @app_fg;
+@define-color view_bg_color @app_view_bg;
+@define-color view_fg_color @app_fg;
+@define-color headerbar_bg_color @app_bg;
+@define-color headerbar_fg_color @app_fg;
+@define-color headerbar_backdrop_color @app_bg;
+@define-color card_bg_color @app_button_bg;
+@define-color card_fg_color @app_fg;
+@define-color dialog_bg_color @app_raised_bg;
+@define-color dialog_fg_color @app_fg;
+@define-color popover_bg_color @app_raised_bg;
+@define-color popover_fg_color @app_fg;
+@define-color sidebar_bg_color @app_bg;
+@define-color sidebar_fg_color @app_fg;
+@define-color sidebar_backdrop_color @app_bg;
+@define-color accent_bg_color @app_accent;
+@define-color accent_fg_color @app_accent_fg;
+@define-color accent_color @app_accent;
+
+/* GTK_THEME also enables the plain GTK theme, which uses these color names. */
+@define-color theme_bg_color @app_bg;
+@define-color theme_fg_color @app_fg;
+@define-color theme_base_color @app_view_bg;
+@define-color theme_text_color @app_fg;
+@define-color theme_selected_bg_color @app_accent;
+@define-color theme_selected_fg_color @app_accent_fg;
+@define-color theme_unfocused_bg_color @app_bg;
+@define-color theme_unfocused_fg_color @app_fg;
+@define-color theme_unfocused_base_color @app_view_bg;
+@define-color theme_unfocused_text_color @app_fg;
+@define-color theme_unfocused_selected_bg_color @app_accent;
+@define-color theme_unfocused_selected_fg_color @app_accent_fg;
+
+/* Explicit surfaces also cover GTK's fallback theme, not just libadwaita. */
+window.background,
+window.background:backdrop,
+headerbar,
+headerbar:backdrop,
+.navigation-sidebar,
+.sidebar {
+    background-color: @app_bg;
+    background-image: none;
+    color: @app_fg;
+}
+
+.view,
+textview text {
+    background-color: @app_view_bg;
+    color: @app_fg;
+}
+
+/* Current libadwaita uses CSS custom properties. */
+:root {
+    --window-bg-color: @app_bg;
+    --window-fg-color: @app_fg;
+    --view-bg-color: @app_view_bg;
+    --view-fg-color: @app_fg;
+    --headerbar-bg-color: @app_bg;
+    --headerbar-fg-color: @app_fg;
+    --headerbar-backdrop-color: @app_bg;
+    --headerbar-shade-color: rgba(0, 0, 0, 0.2);
+    --card-bg-color: @app_button_bg;
+    --card-fg-color: @app_fg;
+    --dialog-bg-color: @app_raised_bg;
+    --dialog-fg-color: @app_fg;
+    --popover-bg-color: @app_raised_bg;
+    --popover-fg-color: @app_fg;
+    --sidebar-bg-color: @app_bg;
+    --sidebar-fg-color: @app_fg;
+    --sidebar-backdrop-color: @app_bg;
+    --secondary-sidebar-bg-color: @app_view_bg;
+    --secondary-sidebar-fg-color: @app_fg;
+    --secondary-sidebar-backdrop-color: @app_view_bg;
+    --accent-bg-color: @app_accent;
+    --accent-fg-color: @app_accent_fg;
+    --accent-color: @app_accent;
+    --error-color: @app_error;
+    --success-color: @app_success;
+    --warning-color: @app_accent;
+}

@@ -1,0 +1,11 @@
+/* GTK palette, matched to ../kdeglobals (KDE uses RGB values rather than CSS). */
+@define-color app_bg #181818;
+@define-color app_view_bg #121212;
+@define-color app_raised_bg #202020;
+@define-color app_button_bg #282828;
+@define-color app_fg #dcdcdc;
+@define-color app_muted_fg #969696;
+@define-color app_accent #cca43b;
+@define-color app_accent_fg #121212;
+@define-color app_error #e06c75;
+@define-color app_success #98c379;

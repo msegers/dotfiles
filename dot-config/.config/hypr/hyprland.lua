@@ -69,6 +69,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 -- Ensure the GTK bridge also supplies light text for Qt item views.
 hl.env("GTK_THEME", "Adwaita:dark")
+-- GTK4 can submit an empty blur region, overriding compositor blur rules.
+-- Leave blur policy to Hyprland, consistently with Qt and Kitty.
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 
 -- recommended by ReGreet
 hl.env("GTK_USE_PORTAL", "0")
