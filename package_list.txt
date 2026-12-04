@@ -40,6 +40,7 @@ spotify-launcher
 starship
 stow
 telegram-desktop
+ttf-nerd-fonts-symbols-mono
 ttf-noto-nerd
 unzip
 uwsm
