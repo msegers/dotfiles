@@ -8,7 +8,34 @@
   "modules-center": ["hyprland/window"],
   // "battery" hides itself automatically on machines without a battery,
   // so this config is safe to use on a desktop too.
-  "modules-right": ["cpu", "memory", "battery", "clock", "group/power", "tray"], // Group Configuration
+  "modules-right": ["tray", "custom/battlenet", "network", "pulseaudio", "cpu", "memory", "battery", "clock", "group/power"],
+  "tray": {
+    "icon-size": 18,
+    "show-passive-items": true,
+    "spacing": 4,
+    // Battle.net only sends Wine a 16x16 placeholder pixmap, so it is drawn
+    // by custom/battlenet with the real logo instead.
+    "ignore-list": ["nm-applet", "Battle.net"],
+  },
+  "network": {
+    "format-ethernet": "󰌗",
+    "format-wifi": "󰖩",
+    "format-disconnected": "󰖪",
+    "tooltip-format": "{ifname}: {ipaddr}",
+    "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "nm-connection-editor",
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 Muted",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "tooltip-format": "{desc}\nVolume: {volume}%",
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+  },
   "group/power": {
     "orientation": "inherit",
     "drawer": {
@@ -61,8 +88,17 @@
   },
   "clock": {
     "interval": 60,
-    "format": "{:%a %e %b %H:%M}",
+    "format": "{:%a %d %b %H:%M}",
     "tooltip": false,
+  },
+  "custom/battlenet": {
+    "tooltip": true,
+    "tooltip-format": "Battle.net",
+    "interval": 5,
+    // Shown only while Battle.net runs. The bracket trick keeps pgrep from
+    // matching the command line of the shell that runs this very check.
+    "exec": "pgrep -f 'Battle[.]net Launcher[.]exe' >/dev/null && printf ''",
+    "on-click": "hyprctl dispatch focuswindow class:battle.net.exe",
   },
   "custom/quit": {
     "format": "󰗼",
@@ -83,7 +119,7 @@
     "on-click": "systemctl reboot",
   },
   "custom/power": {
-    "format": "",
+    "format": "󰐥",
     "tooltip": true,
     "tooltip-format": "Shutdown",
     "on-click": "shutdown now",

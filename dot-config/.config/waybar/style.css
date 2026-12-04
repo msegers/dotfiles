@@ -12,9 +12,11 @@
 @define-color bg-window rgba(0,0,0,0.7);
 
 * {
-  font-family: sans-serif;
-  font-size: 13px;
-  font-weight: bold;
+  /* Symbols first so Nerd Font icons come from the same dedicated font kitty
+     uses; text falls through to the proportional Noto Sans. */
+  font-family: "Symbols Nerd Font Mono", "NotoSans Nerd Font";
+  font-size: 15px;
+  font-weight: 600;
   color: @text;
 }
 
@@ -31,7 +33,7 @@ widget window menuitem:hover label {
 
 widget window label {
   color: @text;
-  font-family: sans-serif;
+  font-family: "Symbols Nerd Font Mono", "NotoSans Nerd Font";
 }
 
 #waybar {
@@ -66,6 +68,16 @@ button label {
   outline-offset: 0;
 }
 
+/* The font's ascent leaves glyphs sitting low in the panel. Add a little
+   space below the content so the text and its icon ride slightly higher. */
+#window,
+#pulseaudio,
+#cpu,
+#memory,
+#clock {
+  padding-bottom: 2px;
+}
+
 button box {
   border-width: 0;
   border-image-width: 0;
@@ -89,6 +101,14 @@ button.active {
 button.active label {
   color: @text-active;
   background: @bg-active;
+}
+
+/* Battle.net's tray item is a 16px Wine placeholder, so the real logo is
+   drawn as text; match the tray icon size and nudge it onto their center
+   line (the glyph's ink sits high in its line box). */
+#custom-battlenet {
+  font-size: 18px;
+  padding: 2px 8px 0;
 }
 
 .modules-left,
