@@ -27,8 +27,8 @@
     "on-click": "nm-connection-editor",
   },
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰝟 Muted",
+    "format": "<span rise=\"1024\">{icon}</span> {volume}%",
+    "format-muted": "<span rise=\"1024\">󰝟</span> Muted",
     "format-icons": ["󰕿", "󰖀", "󰕾"],
     "tooltip-format": "{desc}\nVolume: {volume}%",
     "on-click": "pavucontrol",
@@ -52,7 +52,7 @@
   },
   "cpu": {
     "interval": 5,
-    "format": "󰍛 {usage}%",
+    "format": "<span rise=\"1024\">󰍛</span> {usage}%",
     "tooltip": "CPU Usage {usage}%",
     "on-click": "",
   },
