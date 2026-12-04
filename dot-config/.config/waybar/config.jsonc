@@ -28,7 +28,7 @@
   },
   "pulseaudio": {
     "format": "<span rise=\"1024\">{icon}</span> {volume}%",
-    "format-muted": "<span rise=\"1024\">󰝟</span> Muted",
+    "format-muted": "<span rise=\"1024\">󰝟</span> {volume}%",
     "format-icons": ["󰕿", "󰖀", "󰕾"],
     "tooltip-format": "{desc}\nVolume: {volume}%",
     "on-click": "pavucontrol",
